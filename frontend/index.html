@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Libros (Axios + Express MVC)</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <h1>📚 CRUD de Libros</h1>
+    <p>Front con <strong>Axios</strong> + Back <strong>Express (MVC)</strong> + JSON persistente</p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>➕ Crear libro</h2>
+      <form id="form-crear">
+        <div class="grid">
+          <label>Título<input name="titulo" required /></label>
+          <label>Autor<input name="autor" required /></label>
+          <label>Año<input name="anio" type="number" min="0" /></label>
+        </div>
+        <button type="submit">Crear</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>📖 Lista de libros</h2>
+      <div id="estado" class="estado"></div>
+      <ul id="lista" class="lista"></ul>
+    </section>
+  </main>
+
+  <template id="tpl-item">
+    <li class="item">
+      <img class="cover" src="libro.png" alt="Portada libro" onerror="this.style.display='none'"/>
+      <div class="info">
+        <input class="titulo" />
+        <input class="autor" />
+        <input class="anio" type="number" />
+      </div>
+      <div class="acciones">
+        <button class="guardar">💾 Guardar</button>
+        <button class="borrar">🗑️ Borrar</button>
+      </div>
+    </li>
+  </template>
+
+  <footer class="foot">
+    <small>Curso básico · Express + Axios · MVC · JSON</small>
+  </footer>
+
+  <!-- Axios CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="./script.js" type="module"></script>
+</body>
+</html>
